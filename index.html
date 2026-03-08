@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Women's Day 💐</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #e8476a;
+      --blush:   #f7b8c8;
+      --cream:   #fff8f5;
+      --gold:    #d4a843;
+      --dark:    #2e1a24;
+      --soft:    #f9eef2;
+    }
+
+    /* ── Petals rain ── */
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .petal {
+      position: fixed;
+      top: -40px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0)   rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Hero ── */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 80px 20px 60px;
+      z-index: 1;
+      background: linear-gradient(160deg, #fce4ec 0%, var(--cream) 60%);
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+      color: var(--rose);
+      line-height: 1.15;
+    }
+    header h1 span { color: var(--gold); font-style: italic; }
+    header p.subtitle {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      color: #9e6070;
+      letter-spacing: 0.04em;
+      font-weight: 300;
+    }
+    .heart-divider {
+      margin: 30px auto;
+      font-size: 1.8rem;
+      letter-spacing: 6px;
+      color: var(--blush);
+    }
+
+    /* ── Photo grid ── */
+    .photos-section {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto 70px;
+      padding: 0 24px;
+    }
+    .photos-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      text-align: center;
+      color: var(--rose);
+      margin-bottom: 32px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .photo-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 3px solid var(--blush);
+      background: var(--soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color .25s, box-shadow .25s, transform .2s;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-slot:hover {
+      border-color: var(--rose);
+      box-shadow: 0 8px 28px rgba(232,71,106,.18);
+      transform: translateY(-4px);
+    }
+    .photo-slot input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .photo-slot img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: none;
+    }
+    .photo-slot .placeholder-icon { font-size: 2.4rem; }
+    .photo-slot .placeholder-text {
+      font-size: .8rem;
+      color: #c49aaa;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    /* ── Tickets ── */
+    .tickets-section {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto 90px;
+      padding: 0 24px;
+    }
+    .tickets-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      text-align: center;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+    .tickets-section .section-note {
+      text-align: center;
+      color: #9e6070;
+      font-size: .9rem;
+      margin-bottom: 36px;
+    }
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    /* Ticket card */
+    .ticket {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(232,71,106,.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+    }
+    .ticket:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(232,71,106,.2); }
+
+    /* Perforation line */
+    .ticket::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -1px; right: -1px;
+      height: 2px;
+      border-top: 2px dashed var(--blush);
+      z-index: 2;
+    }
+
+    .ticket-top {
+      background: linear-gradient(135deg, var(--rose) 0%, #c0375a 100%);
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: white;
+    }
+    .ticket-emoji { font-size: 2.6rem; }
+    .ticket-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .ticket-badge {
+      background: rgba(255,255,255,.25);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 400;
+    }
+
+    .ticket-bottom {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .ticket-desc {
+      font-size: .88rem;
+      color: #7a4858;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .redeem-btn {
+      background: linear-gradient(135deg, var(--rose), #c0375a);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 26px;
+      font-size: .88rem;
+      font-family: 'Lato', sans-serif;
+      cursor: pointer;
+      letter-spacing: .05em;
+      transition: opacity .2s, transform .15s;
+    }
+    .redeem-btn:hover { opacity: .88; transform: scale(1.04); }
+    .redeem-btn:active { transform: scale(.97); }
+    .redeem-btn.redeemed {
+      background: #c8a8b4;
+      cursor: default;
+      transform: none;
+    }
+
+    /* stamp overlay on redeemed ticket */
+    .ticket.redeemed-ticket .ticket-top {
+      background: linear-gradient(135deg, #c8a8b4 0%, #a88898 100%);
+    }
+    .ticket.redeemed-ticket::after {
+      content: '✓ Used';
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(255,255,255,.35);
+      color: white;
+      font-size: .72rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 20px 60px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #b07080;
+      font-style: italic;
+    }
+    footer strong { color: var(--rose); font-style: normal; }
+
+    /* ── Confetti burst on redeem ── */
+    .confetti-piece {
+      position: fixed;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 1.2s ease-in forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(260px) rotate(720deg) scale(.4); opacity: 0; }
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(46,26,36,.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 24px;
+      padding: 44px 36px;
+      max-width: 360px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      animation: popIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(.7); opacity: 0; }
+      to   { transform: scale(1);  opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+    .modal p { color: #7a4858; font-size: .95rem; line-height: 1.6; }
+    .modal-close {
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--rose), #c0375a);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 11px 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: opacity .2s;
+    }
+    .modal-close:hover { opacity: .88; }
+  </style>
+</head>
+<body>
+
+  <!-- Falling petals -->
+  <div id="petals"></div>
+
+  <!-- ── HERO ── -->
+  <header>
+    <div class="heart-divider">♡ ♡ ♡</div>
+    <h1>Wszystkiego Najlepszego z okazji <span>Dnia Kobiet</span>,<br>my love 🌸</h1>
+    <p class="subtitle">Z tej okazji mam dla ciebie małą niespodzianke</p>
+    <div class="heart-divider" style="margin-bottom:0">♡ ♡ ♡</div>
+  </header>
+
+  <!-- ── OUR PHOTOS ── -->
+  <section class="photos-section">
+    <h2>Our Moments 📸</h2>
+    <div class="photo-grid" id="photoGrid">
+      <!-- slots generated by JS -->
+    </div>
+  </section>
+
+  <!-- ── TICKETS ── -->
+  <section class="tickets-section">
+    <h2>Pookie Coupon Book 🎀</h2>
+    <p class="section-note">Kupony wazne bezterminowo hihihi</p>
+    <div class="tickets-grid" id="ticketsGrid"></div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    Kocham cię z całego serca. ♡
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-emoji" id="modalEmoji"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <button class="modal-close" onclick="closeModal()">Aww, thank you! 💕</button>
+    </div>
+  </div>
+
+<script>
+  // ── Falling petals ──────────────────────────────────────────
+  const petalEmojis = ['🌸','🌺','🌷','🌹','✿','❀','💮'];
+  const petalContainer = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (-Math.random() * 12) + 's';
+    p.style.opacity = 0.5 + Math.random() * 0.5;
+    petalContainer.appendChild(p);
+  }
+
+  // ── Photo slots ─────────────────────────────────────────────
+  const photoGrid = document.getElementById('photoGrid');
+  const photos = [
+    'images/IMG_2270.jpg',
+    'images/IMG_2417.jpg',
+    'images/IMG_2565.jpg',
+    'images/IMG_2688.jpg',
+    'images/IMG_2711.jpg',
+    'images/IMG_2816.jpg',
+    'images/att.PR13v41VWrfsah4amXZ1UGH7bOys7bNJY5eEF_YGc1M.JPG',
+  ];
+
+  photos.forEach((src, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.innerHTML = `<img src="${src}" alt="our photo" style="display:block">`;
+    photoGrid.appendChild(slot);
+  });
+
+  // ── Tickets ──────────────────────────────────────────────────
+  const tickets = [
+    { emoji:'💐', title:'Unlimited Kwiaty', badge:'∞ Redeemable', desc:'Kiedy tylko chcesz, jak tylko dwoja dusza zapragnie kwiatów' },
+    { emoji:'🤗', title:'Unlimited Cuddles', badge:'∞ Redeemable', desc:'Cuddles, smyranko wszystko co najlepsze' },
+    { emoji:'💆', title:'Relaxing Massage', badge:'∞ Redeemable', desc:'Sensacyjny masaz, czuły taki jak najbardziej lubisz' },
+    { emoji:'🍕', title:'Romantic dinner', badge:'∞ Redeemable', desc:'Romantyczna kolacja, w miejscu o którym juz nie raz mi mówiłaś :)' },
+    { emoji:'🌅', title:'Surprise Date', badge:'∞ Redeemable', desc:'Coś czego nigdy jescze nie robiliśmy, hihihi' },
+    { emoji:'✈️', title:'Wspólne Wakacje', badge:'∞ Redeemable', desc:'Najwspanialsze, najpiękniejsze, najcudowniejsze romantyczne wakacje w naszym zyciu, ty i ja !!!' },
+
+  ];
+
+  const redeemed = new Set(JSON.parse(localStorage.getItem('redeemedTickets') || '[]'));
+  const ticketsGrid = document.getElementById('ticketsGrid');
+
+  tickets.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'ticket' + (redeemed.has(i) ? ' redeemed-ticket' : '');
+    card.id = 'ticket-' + i;
+    card.innerHTML = `
+      <div class="ticket-top">
+        <div class="ticket-emoji">${t.emoji}</div>
+        <div class="ticket-title">${t.title}</div>
+        <div class="ticket-badge">${t.badge}</div>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-desc">${t.desc}</div>
+        <button class="redeem-btn ${redeemed.has(i) ? 'redeemed' : ''}"
+                onclick="redeem(${i})"
+                ${redeemed.has(i) ? 'disabled' : ''}>
+          ${redeemed.has(i) ? 'Redeemed ✓' : 'Redeem Now'}
+        </button>
+      </div>
+    `;
+    ticketsGrid.appendChild(card);
+  });
+
+  function redeem(idx) {
+    if (redeemed.has(idx)) return;
+    const t = tickets[idx];
+
+    // confetti burst
+    const colors = ['#e8476a','#f7b8c8','#d4a843','#fff','#c0375a','#fce4ec'];
+    const btn = document.querySelector(`#ticket-${idx} .redeem-btn`);
+    const rect = btn.getBoundingClientRect();
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*60) + 'px';
+      c.style.top  = (rect.top  + (Math.random()-0.5)*20) + 'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+      c.style.animationDelay = (Math.random()*.3) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 1600);
+    }
+
+    // mark redeemed
+    redeemed.add(idx);
+    localStorage.setItem('redeemedTickets', JSON.stringify([...redeemed]));
+    const card = document.getElementById('ticket-' + idx);
+    card.classList.add('redeemed-ticket');
+    btn.textContent = 'Redeemed ✓';
+    btn.disabled = true;
+    btn.classList.add('redeemed');
+
+    // show modal
+    document.getElementById('modalEmoji').textContent = t.emoji;
+    document.getElementById('modalTitle').textContent = t.title + ' — Claimed!';
+    document.getElementById('modalDesc').textContent = t.desc + ' Come collect it! 💕';
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+</script>
+</body>
+</html>
